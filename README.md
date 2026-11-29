@@ -5,6 +5,9 @@ Browser-based **DXF / SVG / PDF** pen plotter controller & vector preparation we
 - **Web App**: https://youngseokcho.github.io/hanhoek/
 - **Blog & Guides (Korean)**: https://hanhoek.tistory.com/
 
+> **Desktop Browser Optimized (USB Web Serial)**  
+> HANHOEK is designed and optimized for **PC desktop browsers (Chrome / Edge)**, as direct plotter control connects via USB Web Serial (`115200` baud).
+
 ## Key Features
 
 - **Direct Browser Control**: Connect to FluidNC (v3.9.9+) / GRBL pen plotters over USB Web Serial (`115200` baud) with no separate driver or desktop install.
