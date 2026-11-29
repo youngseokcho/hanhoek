@@ -73,8 +73,13 @@ main.noleft #left, main.noright #right{display:none}
 .zjog{display:grid;grid-template-rows:40px 40px 40px;gap:4px;width:44px}
 .zjog .zl{display:grid;place-items:center;font-size:10.5px;color:var(--muted);font-weight:700;text-align:center;line-height:1.1}
 .center{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
-.toolbar{display:flex;gap:4px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}
+.toolbar{display:flex;gap:6px;align-items:center;flex:none;min-width:0}
+.tbL{display:flex;gap:4px;align-items:center;flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none;container:tb/inline-size}
+.tbL>*{flex:none}
+.tbR{display:flex;gap:4px;align-items:center;flex:none}
+@container tb (max-width:900px){ .lb{display:none} }
 .toolbar>*{flex:none}
+.toolbar>.tbL{flex:1 1 0}
 .toolbar .vsep{width:1px;height:20px;background:var(--line);margin:0 2px;flex:none}
 #cv{flex:1;min-height:200px;background:var(--canvas);border-radius:10px;border:1px solid var(--line);position:relative;overflow:hidden}
 #cv canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
@@ -135,6 +140,7 @@ main.noleft #left, main.noright #right{display:none}
   <span class="pill" id="pill"><span class="dot"></span><span id="pilltxt">연결 안 됨</span></span>
   <span class="muted" id="fwinfo"></span>
   <div class="sp"></div>
+  <button class="btn sm" id="bTheme" title="화면 밝기: 자동 → 밝게 → 어둡게">◐ 자동</button>
   <button class="btn pri" id="bConnect">🔌 기계 연결</button>
   <button class="btn" id="bSim" title="기계 없이 화면만 연습">모의 연결</button>
   <button class="btn" id="bDisconnect" disabled>연결 끊기</button>
@@ -185,27 +191,29 @@ main.noleft #left, main.noright #right{display:none}
 
   <div class="center">
     <div class="toolbar">
+    <div class="tbL">
       <button class="btn icon" id="bTogLeft" title="왼쪽 기계 패널 접기/펴기">≡ 기계</button>
       <button class="btn pri" id="bOpen" title="SVG · DXF · PDF · .hplot">📂 열기</button>
       <input type="file" id="fileSvg" accept=".svg,.dxf,.pdf,image/svg+xml,application/pdf,.hplot,application/json" hidden>
       <div class="vsep"></div>
-      <button class="btn" id="bMove" title="켜면 그림을 끌어서 옮깁니다 (Shift+끌기도 됨)">✥ 옮기기</button>
+      <button class="btn" id="bMove" title="켜면 그림을 끌어서 옮깁니다 (Shift+끌기도 됨)">✥<span class="lb"> 옮기기</span></button>
       <button class="btn" id="bRot90" title="시계 방향 90°">⟳90°</button>
       <button class="btn" id="bRot180" title="180°">⟳180°</button>
-      <button class="btn" id="bFit" title="용지 안에 꽉 차게 (여백 10mm)">↔ 맞춤</button>
+      <button class="btn" id="bFit" title="용지 안에 꽉 차게 (여백 10mm)">↔<span class="lb"> 맞춤</span></button>
       <button class="btn" id="bOne" title="원본 크기(1:1)로. 가운데는 그대로">1:1</button>
-      <button class="btn" id="bCenter" title="용지 가운데로">⊹ 가운데</button>
+      <button class="btn" id="bCenter" title="용지 가운데로">⊹<span class="lb"> 가운데</span></button>
       <button class="btn icon" id="bUndo" title="위치·크기·회전 되돌리기 (Ctrl+Z)" disabled>↶</button>
       <button class="btn icon" id="bRedo" title="다시 하기 (Ctrl+Shift+Z)" disabled>↷</button>
-      <button class="btn" id="bPaperRot" title="용지 세로 ↔ 가로">📄 가로/세로</button>
+      <button class="btn" id="bPaperRot" title="용지 세로 ↔ 가로">📄<span class="lb"> 가로/세로</span></button>
       <div class="vsep"></div>
-      <label style="display:flex;gap:3px;align-items:center;white-space:nowrap;flex:none"><input type="checkbox" id="cTravel">이동선</label>
+      <label style="display:flex;gap:3px;align-items:center;white-space:nowrap;flex:none"><input type="checkbox" id="cTravel"><span class="lb">이동선</span></label>
       <button class="btn sm" id="bClearTrail" title="주황 펜 자국 지우기">자국 ✕</button>
-      <div class="sp"></div>
-      <button class="btn sm" id="bTheme" title="화면 밝기: 자동 → 밝게 → 어둡게">◐ 자동</button>
+    </div>
+    <div class="tbR">
       <button class="btn sm" id="bSaveH" title="작업 저장">💾 .hplot</button>
       <button class="btn sm" id="bGcode">⬇ G-code</button>
       <button class="btn icon" id="bTogRight" title="오른쪽 설정 패널 접기/펴기">설정 ≡</button>
+    </div>
     </div>
     <div id="cv"><canvas id="canvas"></canvas>
       <div class="empty" id="empty"><div>📂 SVG · DXF · PDF 파일을 열거나 여기로 끌어다 놓으세요<br><span class="muted">끌기 = 화면 이동 · 휠 = 커서 쪽으로 확대 · 더블클릭 = 전체 보기</span></div></div>
