@@ -45,8 +45,8 @@ header{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(-
 .btn.icon{padding:4px 7px}
 #alarm{display:none;background:#fde8e8;color:#8a1c1c;padding:6px 12px;border-bottom:1px solid #f3bcbc;align-items:center;gap:10px;font-weight:600;flex:none}
 #alarm.show{display:flex}
-main{flex:1;display:grid;grid-template-columns:212px 1fr 268px;gap:8px;padding:8px;min-height:0}
-main.noleft{grid-template-columns:0 1fr 268px} main.noright{grid-template-columns:212px 1fr 0} main.noleft.noright{grid-template-columns:0 1fr 0}
+main{flex:1;display:grid;grid-template-columns:212px 1fr 236px;gap:8px;padding:8px;min-height:0}
+main.noleft{grid-template-columns:0 1fr 236px} main.noright{grid-template-columns:212px 1fr 0} main.noleft.noright{grid-template-columns:0 1fr 0}
 main.noleft #left, main.noright #right{display:none}
 #left{grid-column:1;grid-row:1} .center{grid-column:2;grid-row:1} #right{grid-column:3;grid-row:1}
 .col{display:flex;flex-direction:column;gap:8px;min-width:0;overflow:auto}
@@ -91,7 +91,7 @@ main.noleft #left, main.noright #right{display:none}
 .tabs button{flex:1;border:0;background:transparent;padding:4px 2px;border-radius:6px;cursor:pointer;font-weight:700;font-size:12px;color:var(--muted)}
 .tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .tab{display:none}.tab.on{display:block}
-.f{display:grid;grid-template-columns:1fr 112px;gap:4px 6px;align-items:center}
+.f{display:grid;grid-template-columns:1fr 74px;gap:4px 6px;align-items:center}
 .f label{font-size:12px;line-height:1.25}
 .f label small{display:block;color:var(--muted);font-size:10.5px}
 .f input[type=number],.f select{width:100%;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:right}
@@ -193,11 +193,16 @@ main.noleft #left, main.noright #right{display:none}
       <button class="btn" id="bRot90" title="시계 방향 90°">⟳90°</button>
       <button class="btn" id="bRot180" title="180°">⟳180°</button>
       <button class="btn" id="bFit" title="용지 안에 꽉 차게 (여백 10mm)">↔ 맞춤</button>
+      <button class="btn" id="bOne" title="원본 크기(1:1)로. 가운데는 그대로">1:1</button>
+      <button class="btn" id="bCenter" title="용지 가운데로">⊹ 가운데</button>
+      <button class="btn icon" id="bUndo" title="위치·크기·회전 되돌리기 (Ctrl+Z)" disabled>↶</button>
+      <button class="btn icon" id="bRedo" title="다시 하기 (Ctrl+Shift+Z)" disabled>↷</button>
       <button class="btn" id="bPaperRot" title="용지 세로 ↔ 가로">📄 가로/세로</button>
       <div class="vsep"></div>
       <label style="display:flex;gap:3px;align-items:center;white-space:nowrap;flex:none"><input type="checkbox" id="cTravel">이동선</label>
       <button class="btn sm" id="bClearTrail" title="주황 펜 자국 지우기">자국 ✕</button>
       <div class="sp"></div>
+      <button class="btn sm" id="bTheme" title="화면 밝기: 자동 → 밝게 → 어둡게">◐ 자동</button>
       <button class="btn sm" id="bSaveH" title="작업 저장">💾 .hplot</button>
       <button class="btn sm" id="bGcode">⬇ G-code</button>
       <button class="btn icon" id="bTogRight" title="오른쪽 설정 패널 접기/펴기">설정 ≡</button>
@@ -228,6 +233,7 @@ main.noleft #left, main.noright #right{display:none}
           <label>위에서 Y</label><input type="number" step="1" id="oY">
           <label>너비 mm</label><input type="number" step="1" min="0.1" id="oW">
           <label>높이 mm</label><input type="number" step="1" min="0.1" id="oH">
+          <label>돌리기 °<small>시계 방향 · 마이너스는 반대</small></label><div style="display:flex;gap:4px"><input type="number" step="1" value="5" id="oRotIn" style="min-width:0"><button class="btn sm" id="bRotApply">돌리기</button></div>
           <label>선 순서·잇기<small>가까운 선부터, 붙은 선은 한 번에</small></label><select id="oOpt"><option value="2">켬 · 획순</option><option value="1">켬 · 최단</option><option value="0">끔</option></select>
         </div>
         <div class="sep"></div>
@@ -244,6 +250,8 @@ main.noleft #left, main.noright #right{display:none}
           <label>용지 너비</label><input type="number" data-k="paperW" min="10">
           <label>용지 높이</label><input type="number" data-k="paperH" min="10">
           <label>영점 위치</label><select data-k="origin"><option value="tl">왼쪽 위</option><option value="bl">왼쪽 아래</option></select>
+          <label>종이 색<small>화면 미리보기만</small></label><select data-k="paperTone"><option value="white">흰색</option><option value="cream">크림</option><option value="kraft">크라프트</option><option value="grey">회색</option><option value="black">검정(밝은 펜)</option></select>
+          <label>선 굵기 보기<small>펜 탭의 선 굵기 기준</small></label><select data-k="realW"><option value="0">가늘게 (1px)</option><option value="1">실제 펜 굵기</option></select>
         </div>
         <div class="sep"></div>
         <div id="boundsMsg"></div>
@@ -263,7 +271,7 @@ main.noleft #left, main.noright #right{display:none}
           <button class="btn sm" id="bFar" title="그림에서 멀리 떨어진 선 찾아 지우기">🔭 먼 선 지우기</button>
           <button class="btn sm" id="bDots" title="점·아주 짧은 선 지우기">· 부스러기 지우기</button>
           <button class="btn sm" id="bEraser" title="미리보기에서 선을 눌러 지우기">✂ 지우개</button>
-          <button class="btn sm" id="bUndoDel">↶ 되돌리기</button>
+          <button class="btn sm" id="bUndoDel">↶ 지운 선 되살리기</button>
         </div>
         <label style="display:flex;gap:5px;align-items:center;margin-top:6px;font-size:12px"><input type="checkbox" id="cShowDel"> 지운 선 보기 <span style="color:var(--bad)">┄ 빨간 점선</span></label>
         <div id="delInfo" class="muted" style="font-size:11.5px"></div>
@@ -374,7 +382,7 @@ const DEFAULTS = {
   feedDraw:1500, travelMode:'G0', feedTravel:1500, jogFeed:1500, zStep:1,
   travelX:1000, travelY:1000, rapid:4000, accelXY:1600, accelZ:2000, junction:0.01,
   pollMs:250, simSpeed:4, arcFit:'1', arcTol:0.02, rxBuf:120, tol:0.1, step:10, hideLeft:false, hideRight:false,
-  txtMain:'romans', txtBig:'whgtxt', pdfMain:'@simplex', pdfBig:'whgtxt', drawText:true, drawDim:true, showDel:true, lineW:0.15, penPreset:'ball04', showCrowd:false, slowCurve:'0', curveAcc:300, smooth:'0', smoothTol:0.1, onConnect:''
+  txtMain:'romans', txtBig:'whgtxt', pdfMain:'@simplex', pdfBig:'whgtxt', drawText:true, drawDim:true, showDel:true, lineW:0.15, penPreset:'ball04', showCrowd:false, slowCurve:'0', curveAcc:300, smooth:'0', smoothTol:0.1, paperTone:'white', realW:'0', theme:'auto', onConnect:''
 };
 const LS_KEY='hanhoek.settings.v2';
 let S = Object.assign({}, DEFAULTS), migrated=false;
@@ -1428,6 +1436,8 @@ function applyPaper(p,o){ S.paperW=p.w; S.paperH=p.h; saveS(); bindForm(); fitTo
 
 /* ================= 작업(문서) 모델 → .hplot ================= */
 const Doc = { objects:[] };
+const Hist={u:[],r:[]};
+const snap=o=>({x:o.x,y:o.y,scale:o.scale});
 function activeObj(){ return Doc.objects[0]||null; }
 function bboxOf(paths){ let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity; for(const p of paths) for(const q of p){ const x=q[0],y=q[1]; if(x<a)a=x; if(y<b)b=y; if(x>c)c=x; if(y>d)d=y; } return [a,b,c,d]; }
 // all: 원본 선(파일 좌표 mm) + 묶음(레이어/색) + 지움 표시. src: 보이는 선만, 왼쪽 위 0,0 기준
@@ -1435,7 +1445,7 @@ function makeObject(name, paths, note, gnames){
   const groups=[], gi={};
   const all=paths.map((p,i)=>{ const n=(gnames&&gnames[i])||'기본'; if(!(n in gi)){ gi[n]=groups.length; const tx=/^글자 /.test(n), dm=/^치수 /.test(n); groups.push({name:n,count:0,on:tx?!!S.drawText:(dm?S.drawDim!==false:true),text:tx,dim:dm}); } groups[gi[n]].count++; return {p,g:gi[n],del:false}; });
   const o={id:'o'+Date.now(), name, all, groups, undo:[], src:[], srcItems:[], paths:null, w0:1, h0:1, mx:0, my:0, x:10, y:10, scale:1, rot:0, optimize:2, note, cache:{}};
-  refreshSrc(o,false); Doc.objects=[o]; return o;
+  refreshSrc(o,false); Doc.objects=[o]; Hist.u=[]; Hist.r=[]; return o;
 }
 function refreshSrc(o, keepPlace){
   const vis=o.all.filter(it=>!it.del && o.groups[it.g].on);
@@ -1707,13 +1717,10 @@ const UI = {
   fonts(){
     const keys=Object.keys(Fonts.shx).sort(); const mains=keys.filter(k=>Fonts.shx[k].kind!=='bigfont'), bigs=keys.filter(k=>Fonts.shx[k].kind==='bigfont');
     const opt=(v,t,cur)=>`<option value="${v}" ${v===cur?'selected':''}>${t}</option>`;
-    const uniq=a=>[...new Set(a.filter(Boolean))];
-    const mk=fontKey(S.txtMain), bk=fontKey(S.txtBig), pmk=fontKey(S.pdfMain), pbk=fontKey(S.pdfBig);
-    // 지금 고른 값은 목록에 없더라도(불러온 글꼴을 지웠거나 다시 열었을 때) 항목으로 남겨 둠 — 고른 값이 목록에서 사라지면 되돌릴 수 없음
-    $('#selMain').innerHTML=uniq([...mains,'romans','simplex','isocp',mk]).map(k=>opt(k, k+'.shx'+(Fonts.shx[k]?'':' → 내장 simplex'), mk)).join('');
-    $('#selBig').innerHTML=uniq([...bigs,'whgtxt',bk]).map(k=>opt(k, k+'.shx'+(Fonts.shx[k]?'':' (없음)'), bk)).join('');
-    $('#selPdfMain').innerHTML=opt('@simplex','내장 simplex (고딕 단선)',pmk)+opt('@script','내장 손글씨 (영문 필기체)',pmk)+(pmk==='@simplex'||pmk==='@script'||mains.includes(pmk)?'':opt(pmk,pmk+'.shx → 내장 simplex',pmk))+mains.map(k=>opt(k,k+'.shx',pmk)).join('');
-    // PDF 한글: 불러온 큰 글꼴 + 기본 (없음) + 가람연꽃을 항상 함께 둠 — 어떤 글꼴을 골라도 (없음)으로 돌아올 수 있어야 함
+    const mk=fontKey(S.txtMain), bk=fontKey(S.txtBig);
+    $('#selMain').innerHTML=[...new Set([...mains,'romans','simplex','isocp'])].map(k=>opt(k, k+'.shx'+(Fonts.shx[k]?'':' → 내장 simplex'), mk)).join('');
+    $('#selBig').innerHTML=[...new Set([...bigs,'whgtxt'])].map(k=>opt(k, k+'.shx'+(Fonts.shx[k]?'':' (없음)'), bk)).join('');
+    $('#selPdfMain').innerHTML=opt('@simplex','내장 simplex (고딕 단선)',S.pdfMain)+opt('@script','내장 손글씨 (영문 필기체)',S.pdfMain)+mains.map(k=>opt(k,k+'.shx',S.pdfMain)).join('');
     $('#selPdfBig').innerHTML=uniq([...bigs,'whgtxt',pbk]).filter(k=>k!=='@garam').map(k=>opt(k,k+'.shx'+(Fonts.shx[k]?'':' (없음)'),pbk)).join('')
       +opt('@garam','가람연꽃 단선 한글체 (손글씨)',pbk);
     const ti=lastTextInfo; const want=ti?[...ti.wanted].filter(w=>!Fonts.shx[fontKey(w)]):[];
@@ -1807,8 +1814,10 @@ const UI = {
 const cv=$('#canvas'), ctx=cv.getContext('2d');
 const view={x:-20,y:-20,z:2};
 let showTravel=false, moveMode=false, previewDel=null;
-const COL={}; function readColors(){ const cs=getComputedStyle(document.documentElement); ['--paper','--path','--done','--travel','--accent','--bad','--muted','--pen'].forEach(k=>COL[k]=cs.getPropertyValue(k).trim()); }
+const PAPER_TONES={cream:['#f6efdc','#1d2230'],kraft:['#c9a77c','#2a1d10'],grey:['#9aa0a8','#10131a'],black:['#15171c','#f1f1f1']};
+const COL={}; function readColors(){ const cs=getComputedStyle(document.documentElement); ['--paper','--path','--done','--travel','--accent','--bad','--muted','--pen'].forEach(k=>COL[k]=cs.getPropertyValue(k).trim()); const T=PAPER_TONES[S.paperTone]; if(T){ COL['--paper']=T[0]; COL['--path']=T[1]; } }
 readColors(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ readColors(); draw(); });
+function applyTheme(redraw){ const r=document.documentElement; if(S.theme==='light'||S.theme==='dark') r.dataset.theme=S.theme; else delete r.dataset.theme; const b=$('#bTheme'); if(b) b.textContent='◐ '+({auto:'자동',light:'밝게',dark:'어둡게'}[S.theme]||'자동'); readColors(); if(redraw) draw(); }
 function resize(){ const r=cv.parentElement.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=Math.max(10,Math.round(r.width*d)); cv.height=Math.max(10,Math.round(r.height*d)); drawNow(); }
 function fitView(){
   const r=cv.parentElement.getBoundingClientRect(); const o=activeObj();
@@ -1840,15 +1849,16 @@ function drawNow(){
   // 그림
   const o=activeObj();
   if(o){
-    const c=objCache(o), s=o.scale, k=z*s;
+    const c=objCache(o), s=o.scale, k=z*s; const LW=S.realW==='1'?Math.max(1/k,(+S.lineW||0.15)/s):1/k;
     const bb=objBox(o);
     ctx.strokeStyle=COL['--accent']; ctx.globalAlpha=moveMode?.9:.45; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.strokeRect(sx(bb[0]),sy(bb[1]),(bb[2]-bb[0])*z,(bb[3]-bb[1])*z); ctx.setLineDash([]); ctx.globalAlpha=1;
+    if(!Job.running){ ctx.fillStyle='#fff'; ctx.strokeStyle=COL['--accent']; ctx.lineWidth=1.5; for(const h of handlePts(bb)){ ctx.beginPath(); ctx.rect(sx(h[0])-5,sy(h[1])-5,10,10); ctx.fill(); ctx.stroke(); } }
     ctx.save(); ctx.setTransform(d*k,0,0,d*k,d*sx(o.x),d*sy(o.y));
     ctx.lineJoin='round'; ctx.lineCap='round';
     if(showTravel){ ctx.strokeStyle=COL['--travel']; ctx.globalAlpha=.6; ctx.lineWidth=1/k; ctx.stroke(c.travel); ctx.globalAlpha=1; }
-    ctx.strokeStyle=COL['--path']; ctx.globalAlpha=Job.doneP2D?.45:1; ctx.lineWidth=1/k;   // 화면에서 늘 1px
+    ctx.strokeStyle=COL['--path']; ctx.globalAlpha=Job.doneP2D?.45:1; ctx.lineWidth=LW;   // 기본은 화면에서 늘 1px, '실제 펜 굵기'면 lineW mm
     if(S.smooth==='1'){ const sm=smoothedSrc(o); if(!c.smP2D){ const P=new Path2D(); for(const p of sm){ P.moveTo(p[0][0],p[0][1]); for(let j=1;j<p.length;j++) P.lineTo(p[j][0],p[j][1]); } c.smP2D=P; }
-      ctx.strokeStyle=COL['--bad']; ctx.globalAlpha=.45; ctx.lineWidth=2.2/k; ctx.stroke(c.p2d); ctx.globalAlpha=1; ctx.strokeStyle=COL['--path']; ctx.lineWidth=1/k; ctx.stroke(c.smP2D); }
+      ctx.strokeStyle=COL['--bad']; ctx.globalAlpha=.45; ctx.lineWidth=2.2/k; ctx.stroke(c.p2d); ctx.globalAlpha=1; ctx.strokeStyle=COL['--path']; ctx.lineWidth=LW; ctx.stroke(c.smP2D); }
     else ctx.stroke(c.p2d);
     ctx.globalAlpha=1;
     if(S.showCrowd && c.detail){ const thr=crowdGap(+S.lineW||0.15)/s, M=c.detail.marks; ctx.fillStyle=COL['--bad']; ctx.globalAlpha=.55; ctx.beginPath(); const r=Math.max(0.6*(+S.lineW||0.15)/s, 2.5/k);
@@ -1877,23 +1887,27 @@ function drawNow(){
 }
 // 끌기: 기본은 화면 이동. 그림 옮기기 모드(또는 Shift)일 때만 그림 이동
 let drag=null;
+function handlePts(b){ return [[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]; }
+function overHandle(e){ const o=activeObj(); if(!o||Job.running) return -1; const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top; const hp=handlePts(objBox(o)); for(let i=0;i<4;i++){ if(Math.abs(mx-(hp[i][0]-view.x)*view.z)<=9 && Math.abs(my-(hp[i][1]-view.y)*view.z)<=9) return i; } return -1; }
 const worldAt=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/view.z+view.x,(e.clientY-r.top)/view.z+view.y]; };
 cv.addEventListener('pointerdown',e=>{
   const o=activeObj(); const [wx,wy]=worldAt(e);
+  if(o && !eraser){ const hi=overHandle(e); if(hi>=0){ const opp=handlePts(objBox(o))[(hi+2)%4]; drag={handle:hi,ax:opp[0],ay:opp[1],before:snap(o)}; cv.setPointerCapture(e.pointerId); return; } }
   if(eraser && o && !Job.running){ const i=hitItem(e); if(i>=0){ deleteItems(o,[o.srcItems[i]],'선'); hoverItem=-1; return; } }
   let onObj=false; if(o && !Job.running && (moveMode||e.shiftKey)){ const b=objBox(o); onObj=wx>=b[0]&&wx<=b[2]&&wy>=b[1]&&wy<=b[3]; }
-  drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,obj:onObj?{x:o.x,y:o.y}:null}; cv.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,obj:onObj?{x:o.x,y:o.y}:null,before:onObj?snap(o):null}; cv.setPointerCapture(e.pointerId);
   cv.style.cursor=onObj?'move':'grabbing';
 });
 let hoverRaf=0;
 cv.addEventListener('pointermove',e=>{
   if(eraser && !drag){ if(!hoverRaf){ hoverRaf=requestAnimationFrame(()=>{ hoverRaf=0; const h=hitItem(e); if(h!==hoverItem){ hoverItem=h; drawNow(); } }); } return; }
-  if(!drag) return;
+  if(!drag){ const hv=(!eraser&&overHandle(e)>=0)?'nwse-resize':''; if(cv._hv!==hv){ cv._hv=hv; cv.style.cursor=hv; } return; }
+  if(drag.handle!==undefined){ const o=activeObj(); if(!o) return; const [wx,wy]=worldAt(e); const ns=Math.max(0.001,Math.max(Math.abs(wx-drag.ax)/o.w0,Math.abs(wy-drag.ay)/o.h0)); o.scale=ns; const hi=drag.handle; o.x=(hi===1||hi===2)?drag.ax:drag.ax-o.w0*ns; o.y=(hi===2||hi===3)?drag.ay:drag.ay-o.h0*ns; UI.obj(true); return; }
   const dx=(e.clientX-drag.x)/view.z, dy=(e.clientY-drag.y)/view.z;
   if(drag.obj){ const o=activeObj(); o.x=Math.round((drag.obj.x+dx)*10)/10; o.y=Math.round((drag.obj.y+dy)*10)/10; UI.obj(true); }
   else { view.x=drag.vx-dx; view.y=drag.vy-dy; draw(); }
 });
-const endDrag=()=>{ if(drag&&drag.obj) UI.obj(); drag=null; cv.style.cursor=''; };
+const endDrag=()=>{ if(drag&&(drag.obj||drag.handle!==undefined)){ const o=activeObj(); if(o&&drag.before) histCommit(o,drag.before,drag.handle!==undefined?'크기':'이동'); UI.obj(); } drag=null; cv._hv=''; cv.style.cursor=''; };
 cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',endDrag);
 function zoomAt(mx,my,f){ const wx=mx/view.z+view.x, wy=my/view.z+view.y; view.z=Math.min(400,Math.max(0.02,view.z*f)); view.x=wx-mx/view.z; view.y=wy-my/view.z; draw(); }
 cv.addEventListener('wheel',e=>{ e.preventDefault(); const r=cv.getBoundingClientRect(); const dy=e.deltaMode===1?e.deltaY*33:e.deltaY; zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-dy*0.0018)); },{passive:false});
@@ -1941,16 +1955,26 @@ async function askPdfPage(n){
   const v=await modal('몇 쪽을 열까요?',`<p>이 PDF는 ${n}쪽입니다.</p><p><input type="number" id="pdfPage" min="1" max="${n}" value="1" style="width:90px;padding:5px;border:1px solid var(--line);border-radius:6px"> 쪽</p>`,[['취소',0,''],['열기',-1,'pri']]);
   if(!v) return 0; const p=Math.max(1,Math.min(n,parseInt(($('#pdfPage')||{}).value)||1)); busy(true,'PDF 읽는 중…'); return p;
 }
+function bakeRot(o,deg){ const r=deg*Math.PI/180; let c=Math.cos(r), sn=Math.sin(r); if(deg%90===0){ c=Math.round(c); sn=Math.round(sn); }
+  for(const it of o.all) it.p=it.p.map(q=>[q[0]*c-q[1]*sn, q[0]*sn+q[1]*c]);
+  refreshSrc(o,false); o.rot=(((o.rot||0)+deg)%360+360)%360; }
 function rotateObj(deg){
-  const o=activeObj(); if(!o||Job.running) return;
-  const cx=o.x+o.w0*o.scale/2, cy=o.y+o.h0*o.scale/2;
-  for(let n=0;n<deg/90;n++) for(const it of o.all) it.p=it.p.map(q=>[-q[1],q[0]]);
-  refreshSrc(o,false); o.x=cx-o.w0*o.scale/2; o.y=cy-o.h0*o.scale/2; o.rot=((o.rot||0)+deg)%360; UI.obj(); toast('그림을 '+deg+'° 돌렸습니다');
+  const o=activeObj(); if(!o||Job.running||!deg) return;
+  const b=snap(o), cx=o.x+o.w0*o.scale/2, cy=o.y+o.h0*o.scale/2;
+  bakeRot(o,deg); o.x=cx-o.w0*o.scale/2; o.y=cy-o.h0*o.scale/2; const a=snap(o);
+  Hist.u.push({id:o.id,label:'돌리기',undo(){ bakeRot(o,-deg); Object.assign(o,b); },redo(){ bakeRot(o,deg); Object.assign(o,a); }}); if(Hist.u.length>50) Hist.u.shift(); Hist.r=[]; histBtn();
+  UI.obj(); toast('그림을 '+deg+'° 돌렸습니다'+(deg%90?' (둘레 상자는 커집니다)':''));
 }
+function histBtn(){ const u=$('#bUndo'), r=$('#bRedo'); if(u) u.disabled=!Hist.u.length; if(r) r.disabled=!Hist.r.length; }
+function histCommit(o,b,label){ const a=snap(o); if(Math.abs(a.x-b.x)<1e-9&&Math.abs(a.y-b.y)<1e-9&&Math.abs(a.scale-b.scale)<1e-12) return;
+  Hist.u.push({id:o.id,label,undo:()=>Object.assign(o,b),redo:()=>Object.assign(o,a)}); if(Hist.u.length>50) Hist.u.shift(); Hist.r=[]; histBtn(); }
+function histStep(dir){ if(Job.running) return; const from=dir<0?Hist.u:Hist.r, to=dir<0?Hist.r:Hist.u; const h=from.pop(); if(!h){ toast(dir<0?'되돌릴 변경이 없습니다':'다시 할 변경이 없습니다'); return; }
+  const o=activeObj(); if(!o||o.id!==h.id){ Hist.u=[]; Hist.r=[]; histBtn(); return; }
+  (dir<0?h.undo:h.redo)(); to.push(h); UI.obj(); histBtn(); toast((dir<0?'↶ ':'↷ ')+h.label+(dir<0?' 되돌림':' 다시 함')); }
 function rotatePaper(){ [S.paperW,S.paperH]=[S.paperH,S.paperW]; saveS(); bindForm(); UI.obj(); fitView(); toast('용지 '+(S.paperH>=S.paperW?'세로':'가로')+' '+S.paperW+'×'+S.paperH+' mm'); }
 function fitToPaper(){
-  const o=activeObj(); if(!o) return; const m=10;
-  o.scale=Math.min((S.paperW-2*m)/o.w0,(S.paperH-2*m)/o.h0); o.x=(S.paperW-o.w0*o.scale)/2; o.y=(S.paperH-o.h0*o.scale)/2; UI.obj(); fitView(); toast('용지 안으로 맞췄습니다 (여백 10mm)');
+  const o=activeObj(); if(!o) return; const m=10; const b0=snap(o);
+  o.scale=Math.min((S.paperW-2*m)/o.w0,(S.paperH-2*m)/o.h0); o.x=(S.paperW-o.w0*o.scale)/2; o.y=(S.paperH-o.h0*o.scale)/2; histCommit(o,b0,'맞춤'); UI.obj(); fitView(); toast('용지 안으로 맞췄습니다 (여백 10mm)');
 }
 function hplotJSON(){
   return JSON.stringify({format:'hplot',version:1,app:'한획 플로터',savedAt:new Date().toISOString(),
@@ -2007,6 +2031,14 @@ $('#cv').addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer
 $('#bFit').onclick=fitToPaper; $('#bView').onclick=fitView;
 $('#bRot90').onclick=()=>rotateObj(90); $('#bRot180').onclick=()=>rotateObj(180); $('#bPaperRot').onclick=rotatePaper;
 $('#bMove').onclick=()=>{ moveMode=!moveMode; $('#bMove').classList.toggle('on',moveMode); $('#cv').classList.toggle('move',moveMode); draw(); if(moveMode) toast('그림을 끌어서 옮기세요 (끄려면 다시 누르기 / Esc)'); };
+$('#bOne').onclick=()=>{ const o=activeObj(); if(!o||Job.running) return; const b=snap(o), cx=o.x+o.w0*o.scale/2, cy=o.y+o.h0*o.scale/2; o.scale=1; o.x=cx-o.w0/2; o.y=cy-o.h0/2; histCommit(o,b,'1:1'); UI.obj(); toast('원본 크기(1:1) '+fmt(o.w0,1)+'×'+fmt(o.h0,1)+' mm'); };
+$('#bCenter').onclick=()=>{ const o=activeObj(); if(!o||Job.running) return; const b=snap(o); o.x=(S.paperW-o.w0*o.scale)/2; o.y=(S.paperH-o.h0*o.scale)/2; histCommit(o,b,'가운데'); UI.obj(); };
+$('#bUndo').onclick=()=>histStep(-1); $('#bRedo').onclick=()=>histStep(1);
+$('#bRotApply').onclick=()=>{ const v=parseFloat($('#oRotIn').value); if(isFinite(v)&&v) rotateObj(v); };
+$('#bTheme').onclick=()=>{ S.theme={auto:'light',light:'dark',dark:'auto'}[S.theme]||'light'; saveS(); applyTheme(true); };
+document.querySelector('[data-k="paperTone"]').addEventListener('change',()=>{ readColors(); draw(); });
+document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||$('#modal').classList.contains('show')) return;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey){ const k=e.key.toLowerCase(); if(k==='z'){ e.preventDefault(); histStep(e.shiftKey?1:-1); } else if(k==='y'){ e.preventDefault(); histStep(1); } } });
 $('#bClearTrail').onclick=clearTrail;
 $('#groupList').onchange=e=>{ const o=activeObj(); const i=e.target.dataset.g; if(!o||i===undefined) return; o.groups[+i].on=e.target.checked; refreshSrc(o,true); UI.obj(); UI.groups(); };
 $('#bFar').onclick=()=>{ const o=activeObj(); if(!o) return; const f=findFar(o); if(!f.length) return toast('멀리 떨어진 선이 없습니다'); confirmDelete(o,f,'먼 선',false); };
@@ -2046,10 +2078,10 @@ function setPanels(){ $('#main').classList.toggle('noleft',!!S.hideLeft); $('#ma
 $('#bTogLeft').onclick=()=>{ S.hideLeft=!S.hideLeft; saveS(); setPanels(); };
 $('#bTogRight').onclick=()=>{ S.hideRight=!S.hideRight; saveS(); setPanels(); };
 const o_=()=>activeObj();
-$('#oX').onchange=e=>{ const o=o_(); if(!o) return; o.x=+e.target.value||0; UI.obj(); };
-$('#oY').onchange=e=>{ const o=o_(); if(!o) return; o.y=+e.target.value||0; UI.obj(); };
-$('#oW').onchange=e=>{ const o=o_(); if(!o) return; const v=+e.target.value; if(v>0) o.scale=v/o.w0; UI.obj(); };
-$('#oH').onchange=e=>{ const o=o_(); if(!o) return; const v=+e.target.value; if(v>0) o.scale=v/o.h0; UI.obj(); };
+$('#oX').onchange=e=>{ const o=o_(); if(!o) return; const b=snap(o); o.x=+e.target.value||0; histCommit(o,b,'위치'); UI.obj(); };
+$('#oY').onchange=e=>{ const o=o_(); if(!o) return; const b=snap(o); o.y=+e.target.value||0; histCommit(o,b,'위치'); UI.obj(); };
+$('#oW').onchange=e=>{ const o=o_(); if(!o) return; const v=+e.target.value; if(v>0){ const b=snap(o); o.scale=v/o.w0; histCommit(o,b,'크기'); } UI.obj(); };
+$('#oH').onchange=e=>{ const o=o_(); if(!o) return; const v=+e.target.value; if(v>0){ const b=snap(o); o.scale=v/o.h0; histCommit(o,b,'크기'); } UI.obj(); };
 $('#oOpt').onchange=e=>{ const o=o_(); if(!o) return; o.optimize=+e.target.value; rebuild(o); UI.obj(); };
 $$('.tabs button').forEach(b=>b.onclick=()=>{ $$('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t)); });
 function bindForm(){
@@ -2097,7 +2129,7 @@ if(!('serial' in navigator)) $('#nosupport').classList.add('show');
   };
   ch.postMessage({t:'hello',from:me});
 })();
-setPanels(); bindForm(); UI.obj(); UI.groups(); UI.fonts(); UI.status(); UI.buttons(); setTimeout(fitView,50); loadStoredFonts();
+applyTheme(false); histBtn(); setPanels(); bindForm(); UI.obj(); UI.groups(); UI.fonts(); UI.status(); UI.buttons(); setTimeout(fitView,50); loadStoredFonts();
 log('sy','한획 플로터 준비됨. "기계 연결"을 눌러 USB-SERIAL CH340을 고르세요.');
 if(migrated){ saveS(); setTimeout(()=>toast('펜 올림을 Z5로 바꿨습니다 (동전 영점 방식). 펜 탭에서 바꿀 수 있어요',5000),400); }
 </script>
