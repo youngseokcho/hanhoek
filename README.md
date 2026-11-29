@@ -8,6 +8,11 @@ Browser-based **DXF / SVG / PDF** pen plotter controller & vector preparation we
 > **Desktop Browser Optimized (USB Web Serial)**  
 > HANHOEK is designed and optimized for **PC desktop browsers (Chrome / Edge)**, as direct plotter control connects via USB Web Serial (`115200` baud).
 
+## Supported Hardware & Controllers
+
+- **Arduino UNO R3 + CNC Shield V3 + A4988 (GRBL)**: Affordable USB-connected setup (`115200` baud via Web Serial on PC Chrome/Edge).
+- **ESP32 (FluidNC v3.9.9+)**: Supports both USB Web Serial in HANHOEK and FluidNC's built-in Wi-Fi web control (useful for wireless/mobile operation).
+
 ## Key Features
 
 - **Direct Browser Control**: Connect to FluidNC (v3.9.9+) / GRBL pen plotters over USB Web Serial (`115200` baud) with no separate driver or desktop install.
