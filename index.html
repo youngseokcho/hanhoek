@@ -45,8 +45,8 @@ header{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(-
 .btn.icon{padding:4px 7px}
 #alarm{display:none;background:#fde8e8;color:#8a1c1c;padding:6px 12px;border-bottom:1px solid #f3bcbc;align-items:center;gap:10px;font-weight:600;flex:none}
 #alarm.show{display:flex}
-main{flex:1;display:grid;grid-template-columns:212px 1fr 236px;gap:8px;padding:8px;min-height:0}
-main.noleft{grid-template-columns:0 1fr 236px} main.noright{grid-template-columns:212px 1fr 0} main.noleft.noright{grid-template-columns:0 1fr 0}
+main{flex:1;display:grid;grid-template-columns:212px 1fr 256px;gap:8px;padding:8px;min-height:0}
+main.noleft{grid-template-columns:0 1fr 256px} main.noright{grid-template-columns:212px 1fr 0} main.noleft.noright{grid-template-columns:0 1fr 0}
 main.noleft #left, main.noright #right{display:none}
 #left{grid-column:1;grid-row:1} .center{grid-column:2;grid-row:1} #right{grid-column:3;grid-row:1}
 .col{display:flex;flex-direction:column;gap:8px;min-width:0;overflow:auto}
@@ -91,7 +91,7 @@ main.noleft #left, main.noright #right{display:none}
 .tabs button{flex:1;border:0;background:transparent;padding:4px 2px;border-radius:6px;cursor:pointer;font-weight:700;font-size:12px;color:var(--muted)}
 .tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .tab{display:none}.tab.on{display:block}
-.f{display:grid;grid-template-columns:1fr 74px;gap:4px 6px;align-items:center}
+.f{display:grid;grid-template-columns:1fr 92px;gap:4px 6px;align-items:center}
 .f label{font-size:12px;line-height:1.25}
 .f label small{display:block;color:var(--muted);font-size:10.5px}
 .f input[type=number],.f select{width:100%;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:right}
