@@ -96,7 +96,7 @@ main.noleft #left, main.noright #right{display:none}
 .tabs button{flex:1;border:0;background:transparent;padding:4px 2px;border-radius:6px;cursor:pointer;font-weight:700;font-size:12px;color:var(--muted)}
 .tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .tab{display:none}.tab.on{display:block}
-.f{display:grid;grid-template-columns:1fr 92px;gap:4px 6px;align-items:center}
+.f{display:grid;grid-template-columns:1fr 108px;gap:4px 6px;align-items:center}
 .f label{font-size:12px;line-height:1.25}
 .f label small{display:block;color:var(--muted);font-size:10.5px}
 .f input[type=number],.f select{width:100%;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:right}
@@ -259,7 +259,7 @@ main.noleft #left, main.noright #right{display:none}
           <label>용지 높이</label><input type="number" data-k="paperH" min="10">
           <label>영점 위치</label><select data-k="origin"><option value="tl">왼쪽 위</option><option value="bl">왼쪽 아래</option></select>
           <label>종이 색<small>화면 미리보기만</small></label><select data-k="paperTone"><option value="white">흰색</option><option value="cream">크림</option><option value="kraft">크라프트</option><option value="grey">회색</option><option value="black">검정(밝은 펜)</option></select>
-          <label>선 굵기 보기<small>펜 탭의 선 굵기 기준</small></label><select data-k="realW"><option value="0">가늘게 (1px)</option><option value="1">실제 펜 굵기</option></select>
+          <label>선 굵기 보기<small>펜 탭의 선 굵기 기준</small></label><select data-k="realW"><option value="0">가늘게 1px</option><option value="1">실제 펜 굵기</option></select>
         </div>
         <div class="sep"></div>
         <div id="boundsMsg"></div>
@@ -1161,22 +1161,26 @@ const PDFCLIP=(()=>{
    한글: 글꼴마다 글자 크기가 달라서(가람연꽃 손글씨는 칸의 75% 정도) 보통 한글 글꼴 크기(높이 0.88·중심 0.375)로 맞춤.
    영문·숫자: 대문자 높이 0.7 그대로. 둘 다 칸 가운데 놓고, 칸보다 넓으면 그 글자만 좁힘. 설정 'PDF 글자 크기'로 전체 배율 */
 function pdfHangulNorm(fs){
-  if(fs._hn) return fs._hn; let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,aw=0,n=0;
-  for(const ch of '한글많밝'){ const g=glyphFor(fs,ch.codePointAt(0)); if(!g||!g.s.length) continue; n++; aw+=g.adv*0.7;
-    for(const s of g.s) for(const p of s){ const x=p[0]*0.7,y=p[1]*0.7; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
-  if(!n||!(y1>y0)) return fs._hn={k:1,cx:0.35,cy:0.3};
-  return fs._hn={k:Math.max(0.6,Math.min(1.8,0.88/(y1-y0))), cx:(x0+x1)/2, cy:(y0+y1)/2};
+  if(fs._hn) return fs._hn; let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,aw=0,n=0,wsum=0;
+  for(const ch of '한글많밝'){ const g=glyphFor(fs,ch.codePointAt(0)); if(!g||!g.s.length) continue; n++; aw+=g.adv*0.7; let a=Infinity,b=-Infinity;
+    for(const s of g.s) for(const p of s){ const x=p[0]*0.7,y=p[1]*0.7; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; if(x<a)a=x; if(x>b)b=x; } wsum+=b-a; }
+  if(!n||!(y1>y0)) return fs._hn={k:1,cx:0.35,cy:0.3,w:0.6};
+  return fs._hn={k:Math.max(0.6,Math.min(1.8,0.88/(y1-y0))), cx:(x0+x1)/2, cy:(y0+y1)/2, w:wsum/n};
 }
 function pdfGlyphInCell(g,cp,fs,cw){
   const sc=Math.max(0.3,Math.min(3,(+S.pdfTxtScale||100)/100));
-  let k=0.7*sc, cx, cy=null, ty=0;
-  if(isHangul(cp)){ const N=pdfHangulNorm(fs); k*=N.k; cx=N.cx/0.7; cy=N.cy/0.7; ty=0.375; }
+  let k=0.7*sc, kx=1, cx, cy=null, ty=0;
+  if(isHangul(cp)){ const N=pdfHangulNorm(fs); k*=N.k; cx=N.cx/0.7; cy=N.cy/0.7; ty=0.375;
+    // 한글은 칸 폭의 86%까지 넓혀서 글자 사이 빈틈을 줄임 → 띄어쓰기가 또렷해짐 (가람연꽃 손글씨는 원래 폭이 좁음)
+    kx=Math.max(1,Math.min(1.4,(0.86*cw)/(N.w*N.k*sc))); }
   let x0=Infinity,x1=-Infinity; for(const s of g.s) for(const p of s){ if(p[0]<x0)x0=p[0]; if(p[0]>x1)x1=p[0]; }
   if(!isFinite(x0)) return [];
   if(cx==null) cx=(x0+x1)/2;
-  const half=Math.max(Math.abs(x1-cx),Math.abs(cx-x0))*k, room=cw*0.47;
+  const half=Math.max(Math.abs(x1-cx),Math.abs(cx-x0))*k*kx, room=cw*0.47;
   const fx=half>room&&half>0?Math.max(0.55,room/half):1;  // 칸보다 넓은 글자만 좁힘
-  return g.s.map(s=>s.map(p=>[cw/2+(p[0]-cx)*k*fx, cy==null?p[1]*k:ty+(p[1]-cy)*k]));
+  const out=g.s.map(s=>s.map(p=>[cw/2+(p[0]-cx)*k*kx*fx, cy==null?p[1]*k:ty+(p[1]-cy)*k]));
+  if(cy==null){ const L=cw/2-cx*k*fx; out.box=[L, L+(g.adv||0)*k*fx]; }  // 영문·숫자: 단선 글꼴 원래 글자 폭(좌우 여백 포함)
+  return out;
 }
 async function parsePDF(buf, askPage){
   const lib=await loadPdfJs(); const OPS=lib.OPS;
@@ -1285,18 +1289,38 @@ async function parsePDF(buf, askPage){
   // 글자: 글꼴 윤곽 대신 단선 글꼴로 다시 씀 (위치·크기·폭은 PDF 글자에 맞춤). 가장 가까운 글자 연산의 클립으로 자름
   const TI={n:0, miss:0, hangulMiss:0, wanted:new Set()}; let textCut=0;
   const fs=fontSetPDF(); const useGlyphs=glyphRecs.length>0 && !hasVert;  // 세로쓰기 글자가 있으면 예전 방식(글자 줄 단위)으로
-  if(useGlyphs){ const runTU=new Map();
-    for(const r of glyphRecs){
-      if(r.hidden){ textCut++; continue; }
-      const chars=[...r.u], cw=r.adv/chars.length; let any=false;
+  if(useGlyphs){ const runTU=new Map(), PAD=0.055;
+    // 1) 글자 단위로 풀기
+    const items=[];
+    for(const r of glyphRecs){ if(r.hidden){ textCut++; continue; }
+      const chars=[...r.u], cw=r.adv/chars.length;
       chars.forEach((ch,ci)=>{ const cp=ch.codePointAt(0); const g=glyphFor(fs,cp);
         if(!g){ TI.miss++; if(isHangul(cp)) TI.hangulMiss++; Fonts.missing[ch]=(Fonts.missing[ch]||0)+1; return; }
-        const em=pdfGlyphInCell(g,cp,fs,cw>0?cw:0.6), ox=ci*cw, M=mul(VT,r.M);
-        let tu=runTU.get(r.run); if(!tu){ tu=++TUC; runTU.set(r.run,tu); }
-        for(const s of em){ const q=s.map(p=>{ const u=p[0]+ox, v=p[1]; return [(M[0]*u+M[2]*v+M[4])*K,(M[1]*u+M[3]*v+M[5])*K]; }).filter(q=>isFinite(q[0])&&isFinite(q[1])); if(q.length<2) continue;
-          const parts=r.clips.length?PDFCLIP.clipPolylineByRegion(flat(q),r.clips):[flat(q)];
-          for(const p of parts) if(p.length>=4){ const pp=unflat(p); pp.tu=tu; paths.push(pp); gnames.push('글자 (PDF)'); any=true; } } });
-      if(any) TI.n++; else textCut++;
+        items.push({r, cp, g, cw:cw>0?cw:0.6, off:ci*cw}); }); }
+    // 2) 단어로 묶기: 같은 기울기·크기이고 앞 글자 끝에 바로 붙어 있으면 같은 단어 (공백이 끼면 새 단어)
+    const inv=m=>{ const d=m[0]*m[3]-m[1]*m[2]; return [m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d]; };
+    const words=[]; let W=null;
+    for(const it of items){ const M=it.r.M;
+      if(W){ const I=W.I, ox=M[4]+M[0]*it.off, oy=M[5]+M[1]*it.off, lx=I[0]*ox+I[2]*oy+I[4], ly=I[1]*ox+I[3]*oy+I[5];
+        const same=Math.abs(M[0]-W.M[0])+Math.abs(M[1]-W.M[1])+Math.abs(M[2]-W.M[2])+Math.abs(M[3]-W.M[3]) < 0.02*(Math.abs(W.M[0])+Math.abs(W.M[3]));
+        if(same && Math.abs(ly)<0.15 && lx>W.end-0.3 && lx-W.end<0.15 && it.r.clips===W.clips){ it.lx=lx; W.items.push(it); W.end=lx+it.cw; continue; } }
+      W={M, I:inv(M), clips:it.r.clips, items:[it], end:it.cw, run:it.r.run}; it.lx=0; words.push(W);
+      // 첫 글자의 off는 M에 포함시켜 단어 원점으로
+      if(it.off){ W.M=mul(M,[1,0,0,1,it.off,0]); W.I=inv(W.M); W.end=it.cw; } }
+    // 3) 단어 안 글자는 일정 간격(획 사이 약 0.11em)으로 붙여 쓰고, 단어는 원본 시작점에 맞춤. 원본 단어 폭보다 길면 그 단어만 좁힘
+    for(const W of words){
+      const parts=W.items.map(it=>{ const em=pdfGlyphInCell(it.g,it.cp,fs,it.cw); let a=Infinity,b=-Infinity;
+        for(const s of em) for(const p of s){ if(p[0]<a)a=p[0]; if(p[0]>b)b=p[0]; }
+        if(!isFinite(a)){ a=0; b=0; } if(em.box&&em.box[1]>em.box[0]) return {em,a:em.box[0],b:em.box[1],pd:0}; return {em,a,b,pd:PAD}; });
+      const Lw=parts.reduce((t,p)=>t+(p.b-p.a)+2*p.pd,0), span=W.end, f=Lw>span&&Lw>0?Math.max(0.88,span/Lw):1;  // 조금 넘치는 건 뒤 공백으로 흘려 보냄 (심하게 좁히면 영문이 찌그러짐)
+      let tu=runTU.get(W.run); if(!tu){ tu=++TUC; runTU.set(W.run,tu); }
+      const M=mul(VT,W.M); let x=0, any=false;
+      for(const p of parts){ const sh=x+p.pd*f-p.a*f;
+        for(const s of p.em){ const q=s.map(pt=>{ const u=sh+pt[0]*f, v=pt[1]; return [(M[0]*u+M[2]*v+M[4])*K,(M[1]*u+M[3]*v+M[5])*K]; }).filter(q=>isFinite(q[0])&&isFinite(q[1])); if(q.length<2) continue;
+          const pr=W.clips.length?PDFCLIP.clipPolylineByRegion(flat(q),W.clips):[flat(q)];
+          for(const pp0 of pr) if(pp0.length>=4){ const pp=unflat(pp0); pp.tu=tu; paths.push(pp); gnames.push('글자 (PDF)'); any=true; } }
+        x+=((p.b-p.a)+2*p.pd)*f; }
+      if(any) TI.n+=W.items.length; else textCut++;
     }
   }
   if(!useGlyphs) try{ const tc=await page.getTextContent();
